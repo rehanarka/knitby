@@ -108,6 +108,11 @@ const popIn = {
   visible: { opacity: 1, scale: 1, y: 0 },
 }
 
+const catalogReveal = {
+  hidden: { opacity: 1, scale: 0.98, y: 16 },
+  visible: { opacity: 1, scale: 1, y: 0 },
+}
+
 function Icon({ name, filled = false, className = '' }: { name: string; filled?: boolean; className?: string }) {
   return (
     <span className={`material-symbols-outlined ${filled ? 'material-symbols-filled' : ''} ${className}`} aria-hidden="true">
@@ -207,20 +212,20 @@ function App() {
       </motion.header>
 
       <main>
-        <section className="relative grid min-h-[92svh] place-items-center overflow-hidden px-5 pb-20 pt-32 text-center max-sm:min-h-[760px] max-sm:place-items-start max-sm:px-4 max-sm:pb-12 max-sm:pt-24 md:px-16" id="top">
+        <section className="relative grid min-h-[92svh] place-items-center overflow-hidden px-5 pb-20 pt-32 text-center max-sm:min-h-[570px] max-sm:place-items-start max-sm:px-4 max-sm:pb-4 max-sm:pt-24 md:px-16" id="top">
           <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_18%,rgba(255,214,232,0.95),transparent_30%),radial-gradient(circle_at_82%_76%,rgba(252,231,243,0.72),transparent_34%),linear-gradient(180deg,#fff1f7_0%,#fff6fa_55%,#fff4f8_100%)]" />
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-knit-surface" />
 
-          <div className="animate-float absolute left-[5%] top-[15%] z-10 aspect-square w-[clamp(88px,15vw,210px)] -rotate-12 max-md:opacity-50 max-sm:hidden">
+          <div className="animate-float absolute left-[5%] top-[15%] z-10 aspect-square w-[clamp(88px,15vw,210px)] -rotate-12 max-md:opacity-50 max-sm:left-[-18px] max-sm:top-[92px] max-sm:w-[88px] max-sm:opacity-70">
             <img className="animate-spin-reverse-slow size-full object-contain drop-shadow-[0_22px_20px_rgba(105,90,100,0.32)]" src={images.heroChicken} alt="Crochet chicken charm" />
           </div>
-          <div className="animate-float absolute right-[10%] top-[22%] z-10 aspect-square w-[clamp(84px,12vw,160px)] max-md:opacity-50 [animation-delay:1s] max-sm:hidden">
+          <div className="animate-float absolute right-[10%] top-[22%] z-10 aspect-square w-[clamp(84px,12vw,160px)] max-md:opacity-50 [animation-delay:1s] max-sm:right-[-10px] max-sm:top-[166px] max-sm:w-[76px] max-sm:opacity-70">
             <img className="size-full object-contain drop-shadow-[0_22px_20px_rgba(105,90,100,0.32)]" src={images.heroSun} alt="Crochet sun charm" />
           </div>
-          <div className="animate-float absolute bottom-[16%] left-[13%] z-10 aspect-square w-[clamp(74px,11vw,145px)] max-md:opacity-50 [animation-delay:2s] max-sm:hidden">
+          <div className="animate-float absolute bottom-[16%] left-[13%] z-10 aspect-square w-[clamp(74px,11vw,145px)] max-md:opacity-50 [animation-delay:2s] max-sm:bottom-[36px] max-sm:left-[24px] max-sm:w-[72px] max-sm:opacity-70">
             <img className="size-full object-contain drop-shadow-[0_22px_20px_rgba(105,90,100,0.32)]" src={images.heroEarth} alt="Crochet earth charm" />
           </div>
-          <div className="animate-float absolute bottom-[19%] right-[11%] z-10 aspect-square w-[clamp(110px,18vw,230px)] max-md:opacity-50 [animation-delay:1.4s] max-sm:hidden">
+          <div className="animate-float absolute bottom-[19%] right-[11%] z-10 aspect-square w-[clamp(110px,18vw,230px)] max-md:opacity-50 [animation-delay:1.4s] max-sm:bottom-[28px] max-sm:right-[8px] max-sm:w-[102px] max-sm:opacity-75">
             <img className="animate-spin-slow size-full object-contain drop-shadow-[0_22px_20px_rgba(105,90,100,0.32)]" src={images.heroLion} alt="Crochet lion charm" />
           </div>
 
@@ -229,29 +234,7 @@ function App() {
           <Icon name="auto_awesome" className="animate-twinkle absolute bottom-[21%] left-[6%] z-10 text-[34px] text-knit-primary/20 [animation-delay:1s]" />
 
           <motion.div
-            className="absolute left-[-18px] top-[70px] z-10 hidden size-[78px] overflow-hidden rounded-full border-[5px] border-white bg-white shadow-[0_14px_35px_-18px_rgba(105,90,100,.85)] max-sm:block"
-            animate={{ y: [0, -8, 0], rotate: [-5, 3, -5] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <img className="size-full object-cover" src={images.frogHatCharm} alt="Frog hat crochet charm" />
-          </motion.div>
-          <motion.div
-            className="absolute right-[-14px] top-[186px] z-10 hidden size-[76px] overflow-hidden rounded-full border-[5px] border-white bg-white shadow-[0_14px_35px_-18px_rgba(105,90,100,.85)] max-sm:block"
-            animate={{ y: [0, 9, 0], rotate: [5, -3, 5] }}
-            transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <img className="size-full object-cover" src={images.cherryPair} alt="Cherry crochet charm" />
-          </motion.div>
-          <motion.div
-            className="absolute bottom-[238px] left-[34px] z-10 hidden size-[58px] overflow-hidden rounded-full border-4 border-white bg-white shadow-[0_14px_35px_-18px_rgba(105,90,100,.85)] max-sm:block"
-            animate={{ y: [0, -7, 0], rotate: [-8, 5, -8] }}
-            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <img className="size-full object-cover" src={images.twinkleTwins} alt="Star crochet keychains" />
-          </motion.div>
-
-          <motion.div
-            className="relative z-20 w-full max-w-[820px] max-sm:mx-auto max-sm:mt-12 max-sm:max-w-[320px]"
+            className="relative z-20 w-full max-w-[820px] max-sm:mx-auto max-sm:mt-8 max-sm:max-w-[320px]"
             initial="hidden"
             animate="visible"
             variants={fadeUp}
@@ -283,7 +266,7 @@ function App() {
           </motion.div>
         </section>
 
-        <section className="px-5 py-14 max-sm:px-4 max-sm:py-8 md:px-16 md:py-20" aria-label="Knitby benefits">
+        <section className="px-5 py-14 max-sm:-mt-4 max-sm:px-4 max-sm:py-4 md:px-16 md:py-20" aria-label="Knitby benefits">
           <div className="mx-auto grid max-w-[1200px] gap-7 max-sm:max-w-[360px] max-sm:gap-3 md:grid-cols-3">
             {features.map((feature, index) => (
               <motion.article
@@ -334,11 +317,11 @@ function App() {
               <motion.article
                 className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)] max-sm:rounded-[18px]"
                 key={product.name}
-                variants={popIn}
+                variants={catalogReveal}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.18 }}
-                transition={{ delay: (index % 3) * 0.07, type: 'spring', stiffness: 150, damping: 18 }}
+                transition={{ delay: (index % 3) * 0.04, duration: 0.3, ease: 'easeOut' }}
                 whileHover={{ y: -8, scale: 1.015 }}
               >
                 <div className="relative aspect-square overflow-hidden">
