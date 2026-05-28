@@ -4,37 +4,27 @@ import heroChicken from './assets/hero-chicken.png'
 import heroEarth from './assets/hero-earth.png'
 import heroLion from './assets/hero-lion.png'
 import heroSun from './assets/hero-sun.png'
-import bunnyBuds from './assets/catalog/bunny-buds.jpg'
-import cherryPair from './assets/catalog/cherry-pair.jpg'
-import chickenPal from './assets/catalog/chicken-pal.jpg'
-import cuteCharge from './assets/catalog/cute-charge.jpg'
-import earthCharm from './assets/catalog/earth-charm.jpg'
-import frogHatCharm from './assets/catalog/frog-hat-charm.jpg'
-import furryBunnyKeychain from './assets/catalog/furry-bunny-keychain.jpg'
-import lionPal from './assets/catalog/lion-pal.jpg'
-import loopyBearKeychain from './assets/catalog/loopy-bear-keychain.jpg'
-import sheepCharm from './assets/catalog/sheep-charm.jpg'
-import sunshineCharm from './assets/catalog/sunshine-charm.jpg'
-import twinkleTwins from './assets/catalog/twinkle-twins.jpg'
+import storyImage from './assets/hero.png'
+import twinkletwin from './assets/twinkle-twins-CxSB99W6.jpg'
 
 const images = {
   heroChicken,
   heroEarth,
   heroLion,
   heroSun,
-  bunnyBuds,
-  cuteCharge,
-  cherryPair,
-  sheepCharm,
-  twinkleTwins,
-  lionPal,
-  earthCharm,
-  sunshineCharm,
-  chickenPal,
-  frogHatCharm,
-  furryBunnyKeychain,
-  loopyBearKeychain,
+  storyImage,
+  twinkletwin,
 }
+
+const catalogImageModules = import.meta.glob('./assets/catalog/*.jpg', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
+const catalogImages = Object.entries(catalogImageModules)
+  .sort(([left], [right]) => left.localeCompare(right))
+  .map(([, image]) => image as string)
 
 const features = [
   {
@@ -54,20 +44,46 @@ const features = [
   },
 ]
 
-const products = [
-  { name: 'Bunny Buds Keychain', type: 'Best Friends Set', price: '$18.00', image: images.bunnyBuds, tag: 'Best Seller' },
-  { name: 'Cute Charge Cover', type: 'Charger Accessory', price: '$12.00', image: images.cuteCharge },
-  { name: 'Cherry Pair Charm', type: 'Fruit Keychain', price: '$15.00', image: images.cherryPair, tag: 'New' },
-  { name: 'Sheep Bag Charm', type: 'Animal Pal', price: '$16.00', image: images.sheepCharm },
-  { name: 'Twinkle Twins', type: 'Star Keychain Set', price: '$20.00', image: images.twinkleTwins },
-  { name: 'Lion Crochet Pal', type: 'Mini Plush', price: '$25.00', image: images.lionPal },
-  { name: 'Earth Crochet Charm', type: 'Special Edition', price: '$22.00', image: images.earthCharm },
-  { name: 'Sunshine Charm', type: 'Happy Keychain', price: '$14.00', image: images.sunshineCharm },
-  { name: 'Cute Chicken Pal', type: 'Mini Plush', price: '$14.00', image: images.chickenPal },
-  { name: 'Frog Hat Charm', type: 'Soft Keychain', price: '$16.00', image: images.frogHatCharm },
-  { name: 'Furry Bunny Keychain', type: 'Light Furry Charm', price: '$18.00', image: images.furryBunnyKeychain },
-  { name: 'Loopy Bear Keychain', type: 'Loop Keychain', price: '$18.00', image: images.loopyBearKeychain },
+const catalogNames = [
+  'Crochet Sheep',
+  'Crochet Cherry',
+  'Crochet Mini Ribbon',
+  'Crochet Pompompurin',
+  'Crochet Baby Mushroom',
+  'Crochet Twinkle Twins',
+  'Crochet Lion Keychain',
+  'Crochet Earth Keychain',
+  'Crochet Sun',
+  'Crochet Tiny Chicken',
+  'Crochet Lily Of The Valle',
+  'Crochet Miffy',
+  'Crochet Loopy',
+  'Crochet Light Furry',
+  'Crochet Toothless',
+  'Crochet Mini Mushroom',
+  'Crochet Sakura Flower',
+  'Crochet Reversible Octopus',
+  'Crochet Carrot',
+  'Crochet Smiley',
+  'Crochet Flower Pot',
+  'Crochet Flower Bouquet & Coaster',
+  'Crochet Mini Tulip Pot',
+  'Crochet Lipstick Holder',
+  'Crochet Spiderman',
+  'Crochet Mini Valentines Bee',
+  'Crochet Fish',
+  'Crochet Cat Loaf',
+  'Crochet Cow',
 ]
+
+const products = catalogImages.map((image, index) => ({
+  name: catalogNames[index] ?? `Dummy Product ${String(index + 1).padStart(2, '0')}`,
+  type: '',
+  image,
+  fallbackName: `Produk ${String(index + 1).padStart(2, '0')}`,
+}))
+
+const catalogPageSize = 12
 
 const testimonials = [
   {
@@ -129,8 +145,58 @@ function WhatsAppIcon({ className = '' }: { className?: string }) {
   )
 }
 
+function ProductCard({
+  index,
+  product,
+}: {
+  index: number
+  product: {
+    image: string
+    name: string
+    type: string
+    fallbackName: string
+  }
+}) {
+  const hasText = Boolean(product.name || product.type)
+
+  return (
+    <motion.article
+      className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)] max-sm:rounded-[18px]"
+      variants={catalogReveal}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ delay: (index % 3) * 0.04, duration: 0.3, ease: 'easeOut' }}
+      whileHover={{ y: -8, scale: 1.015 }}
+    >
+      <div className="relative aspect-square overflow-hidden">
+        <img className="size-full object-cover transition duration-700 group-hover:scale-110" src={product.image} alt={product.name || product.fallbackName} loading="lazy" decoding="async" />
+      </div>
+      {hasText && (
+        <div className="flex flex-col justify-between gap-2 p-5 max-sm:p-3 sm:flex-row sm:items-start">
+          <div>
+            {product.name && <h3 className="m-0 font-display text-xl text-knit-primary max-sm:text-[13px] max-sm:leading-snug">{product.name}</h3>}
+            {product.type && <p className="m-0 text-knit-muted max-sm:text-[11px] max-sm:leading-snug">{product.type}</p>}
+          </div>
+        </div>
+      )}
+    </motion.article>
+  )
+}
+
 function App() {
   const [activeSection, setActiveSection] = useState('top')
+  const [catalogPage, setCatalogPage] = useState(1)
+  const [mobileCatalogCount, setMobileCatalogCount] = useState(catalogPageSize)
+  const totalCatalogPages = Math.max(1, Math.ceil(products.length / catalogPageSize))
+  const paginatedProducts = products.slice((catalogPage - 1) * catalogPageSize, catalogPage * catalogPageSize)
+  const mobileProducts = products.slice(0, mobileCatalogCount)
+  const isMobileCatalogComplete = mobileCatalogCount >= products.length
+
+  const goToCatalogPage = (page: number) => {
+    setCatalogPage(page)
+    window.requestAnimationFrame(() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
 
   useEffect(() => {
     let ticking = false
@@ -312,29 +378,68 @@ function App() {
             </a>
           </motion.div>
 
-          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-7 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4" id="gallery">
-            {products.map((product, index) => (
-              <motion.article
-                className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)] max-sm:rounded-[18px]"
-                key={product.name}
-                variants={catalogReveal}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.18 }}
-                transition={{ delay: (index % 3) * 0.04, duration: 0.3, ease: 'easeOut' }}
-                whileHover={{ y: -8, scale: 1.015 }}
-              >
-                <div className="relative aspect-square overflow-hidden">
-                  <img className="size-full object-cover transition duration-700 group-hover:scale-110" src={product.image} alt={product.name} loading="lazy" decoding="async" />
-                </div>
-                <div className="flex flex-col justify-between gap-2 p-5 max-sm:p-3 sm:flex-row sm:items-start">
-                  <div>
-                    <h3 className="m-0 font-display text-xl text-knit-primary max-sm:text-[13px] max-sm:leading-snug">{product.name}</h3>
-                    <p className="m-0 text-knit-muted max-sm:text-[11px] max-sm:leading-snug">{product.type}</p>
-                  </div>
-                </div>
-              </motion.article>
+          <div className="mx-auto hidden max-w-[1200px] grid-cols-2 gap-7 sm:grid lg:grid-cols-4" id="gallery">
+            {paginatedProducts.map((product, index) => (
+              <ProductCard product={product} index={index} key={product.name} />
             ))}
+          </div>
+
+          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-3 sm:hidden" id="gallery-mobile">
+            {mobileProducts.map((product, index) => (
+              <ProductCard product={product} index={index} key={product.name} />
+            ))}
+          </div>
+
+          {totalCatalogPages > 1 && (
+            <div className="mx-auto mt-10 hidden max-w-[1200px] items-center justify-center gap-2 sm:flex" aria-label="Katalog pagination">
+              <button
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-knit-outline bg-white px-4 text-sm font-bold text-knit-primary transition hover:-translate-y-0.5 hover:bg-knit-pink disabled:pointer-events-none disabled:opacity-40"
+                type="button"
+                disabled={catalogPage === 1}
+                onClick={() => goToCatalogPage(Math.max(1, catalogPage - 1))}
+              >
+                Prev
+              </button>
+              {Array.from({ length: totalCatalogPages }, (_, index) => index + 1).map((page) => (
+                <button
+                  className={`inline-flex size-10 items-center justify-center rounded-full text-sm font-bold transition ${
+                    page === catalogPage ? 'bg-knit-primary text-white' : 'border border-knit-outline bg-white text-knit-primary hover:-translate-y-0.5 hover:bg-knit-pink'
+                  }`}
+                  type="button"
+                  key={page}
+                  onClick={() => goToCatalogPage(page)}
+                >
+                  {page}
+                </button>
+              ))}
+              <button
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-knit-outline bg-white px-4 text-sm font-bold text-knit-primary transition hover:-translate-y-0.5 hover:bg-knit-pink disabled:pointer-events-none disabled:opacity-40"
+                type="button"
+                disabled={catalogPage === totalCatalogPages}
+                onClick={() => goToCatalogPage(Math.min(totalCatalogPages, catalogPage + 1))}
+              >
+                Next
+              </button>
+            </div>
+          )}
+
+          <div className="mt-7 flex justify-center sm:hidden">
+            {!isMobileCatalogComplete ? (
+              <button
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-knit-primary px-6 text-sm font-bold text-white shadow-[0_18px_40px_-24px_rgba(105,90,100,.9)] transition active:scale-95"
+                type="button"
+                onClick={() => setMobileCatalogCount((count) => Math.min(products.length, count + catalogPageSize))}
+              >
+                Muat lebih banyak <Icon name="expand_more" />
+              </button>
+            ) : (
+              <a
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-knit-outline bg-white px-6 text-sm font-bold text-knit-primary no-underline shadow-[0_18px_40px_-28px_rgba(105,90,100,.75)] transition active:scale-95"
+                href="#top"
+              >
+                Kembali ke atas <Icon name="keyboard_arrow_up" />
+              </a>
+            )}
           </div>
         </section>
 
@@ -347,7 +452,7 @@ function App() {
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <img className="block h-[min(520px,72vw)] w-full rounded-[32px] object-cover shadow-[0_30px_65px_-36px_rgba(105,90,100,.95)]" src={images.twinkleTwins} alt="Crochet star charms from the Knitby catalog" loading="lazy" decoding="async" />
+            <img className="block h-[min(520px,72vw)] w-full rounded-[32px] object-cover shadow-[0_30px_65px_-36px_rgba(105,90,100,.95)]" src={images.twinkletwin} alt="Crochet studio table with yarn and tools" loading="lazy" decoding="async" />
             <motion.span
               className="absolute right-3 top-[42%] grid size-24 place-items-center rounded-full bg-[radial-gradient(circle,#f1e4ff_0%,rgba(233,213,255,.65)_100%)] text-center font-display text-xs text-knit-secondary shadow-[0_18px_48px_-24px_rgba(103,88,123,.8)] md:-right-9 md:size-28 md:text-sm"
               animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
