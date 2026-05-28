@@ -79,13 +79,27 @@ const testimonials = [
   },
 ]
 
-const navLinks = ['Shop', 'Patterns', 'Custom', 'Gallery', 'Story']
+const navLinks = [
+  { label: 'Home', href: '#top' },
+  { label: 'Katalog', href: '#shop' },
+  { label: 'Custom', href: '#custom' },
+]
+
+const whatsappUrl = 'https://wa.me/6283877701318'
 
 function Icon({ name, filled = false, className = '' }: { name: string; filled?: boolean; className?: string }) {
   return (
     <span className={`material-symbols-outlined ${filled ? 'material-symbols-filled' : ''} ${className}`} aria-hidden="true">
       {name}
     </span>
+  )
+}
+
+function WhatsAppIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.04 3.2A12.74 12.74 0 0 0 5.16 22.58L3.5 28.8l6.37-1.62A12.73 12.73 0 1 0 16.04 3.2Zm0 2.38a10.35 10.35 0 1 1 0 20.7 10.24 10.24 0 0 1-5.26-1.44l-.38-.23-3.78.96.98-3.68-.25-.39A10.35 10.35 0 0 1 16.04 5.58Zm-4.45 5.53c-.23-.5-.47-.52-.68-.53h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.36 5.18 4.57 2.56 1.01 3.08.81 3.64.76.56-.05 1.8-.73 2.05-1.44.25-.71.25-1.31.18-1.44-.08-.13-.28-.2-.58-.35-.3-.15-1.8-.88-2.08-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.89-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.66-1.63-.94-2.23Z" />
+    </svg>
   )
 }
 
@@ -102,24 +116,21 @@ function App() {
             {navLinks.map((link) => (
               <a
                 className={`text-sm font-bold text-knit-muted no-underline transition hover:text-knit-primary ${
-                  link === 'Shop' ? 'border-b-2 border-knit-primary pb-1 text-knit-primary' : ''
+                  link.label === 'Home' ? 'border-b-2 border-knit-primary pb-1 text-knit-primary' : ''
                 }`}
-                href={`#${link.toLowerCase()}`}
-                key={link}
+                href={link.href}
+                key={link.label}
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="inline-flex size-11 items-center justify-center rounded-full text-knit-primary transition hover:-translate-y-0.5 hover:bg-knit-pink/70" type="button" aria-label="Search">
-              <Icon name="search" />
-            </button>
-            <button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-knit-pink px-4 font-bold text-knit-primary transition hover:-translate-y-0.5 hover:bg-knit-pink/80" type="button">
-              <Icon name="shopping_bag" />
-              <span className="hidden text-sm sm:inline">Cart</span>
-            </button>
+            <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-knit-pink px-4 font-bold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:bg-knit-pink/80" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat Knitby on WhatsApp">
+              <WhatsAppIcon className="size-5" />
+              <span className="hidden text-sm sm:inline">WhatsApp</span>
+            </a>
           </div>
         </nav>
       </header>
@@ -285,8 +296,8 @@ function App() {
           <p className="relative z-10 mx-auto mb-7 mt-6 max-w-[680px] text-lg text-knit-muted">
             Don't see exactly what you want? We love taking custom orders! Send us a message and let's create something magical together.
           </p>
-          <a className="relative z-10 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-8 py-3.5 font-display font-semibold text-white no-underline shadow-[0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-            <Icon name="chat_bubble" /> Order via Instagram
+          <a className="relative z-10 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-8 py-3.5 font-display font-semibold text-white no-underline shadow-[0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <WhatsAppIcon className="size-5" /> Chat via WhatsApp
           </a>
         </section>
       </main>
@@ -306,9 +317,6 @@ function App() {
         <p className="m-0 text-left text-knit-secondary md:text-right">© 2024 Knitby. Stitched with love and magic.</p>
       </footer>
 
-      <button className="fixed bottom-5 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-knit-primary text-white shadow-[0_22px_48px_-22px_rgba(105,90,100,.9)] transition hover:-translate-y-0.5 hover:scale-105 md:bottom-7 md:right-7" type="button" aria-label="Open cart">
-        <Icon name="shopping_cart" />
-      </button>
     </div>
   )
 }
