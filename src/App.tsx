@@ -207,14 +207,14 @@ function App() {
       </motion.header>
 
       <main>
-        <section className="relative grid min-h-[92svh] place-items-center overflow-hidden px-5 pb-20 pt-32 text-center md:px-16" id="top">
+        <section className="relative grid min-h-[92svh] place-items-center overflow-hidden px-5 pb-20 pt-32 text-center max-sm:min-h-[760px] max-sm:place-items-start max-sm:px-4 max-sm:pb-12 max-sm:pt-24 md:px-16" id="top">
           <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_18%,rgba(255,214,232,0.95),transparent_30%),radial-gradient(circle_at_82%_76%,rgba(252,231,243,0.72),transparent_34%),linear-gradient(180deg,#fff1f7_0%,#fff6fa_55%,#fff4f8_100%)]" />
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-knit-surface" />
 
-          <div className="animate-float absolute left-[5%] top-[15%] z-10 aspect-square w-[clamp(88px,15vw,210px)] -rotate-12 max-md:opacity-50">
+          <div className="animate-float absolute left-[5%] top-[15%] z-10 aspect-square w-[clamp(88px,15vw,210px)] -rotate-12 max-md:opacity-50 max-sm:hidden">
             <img className="animate-spin-reverse-slow size-full object-contain drop-shadow-[0_22px_20px_rgba(105,90,100,0.32)]" src={images.heroChicken} alt="Crochet chicken charm" />
           </div>
-          <div className="animate-float absolute right-[10%] top-[22%] z-10 aspect-square w-[clamp(84px,12vw,160px)] max-md:opacity-50 [animation-delay:1s] max-sm:right-[4%]">
+          <div className="animate-float absolute right-[10%] top-[22%] z-10 aspect-square w-[clamp(84px,12vw,160px)] max-md:opacity-50 [animation-delay:1s] max-sm:hidden">
             <img className="size-full object-contain drop-shadow-[0_22px_20px_rgba(105,90,100,0.32)]" src={images.heroSun} alt="Crochet sun charm" />
           </div>
           <div className="animate-float absolute bottom-[16%] left-[13%] z-10 aspect-square w-[clamp(74px,11vw,145px)] max-md:opacity-50 [animation-delay:2s] max-sm:hidden">
@@ -229,14 +229,36 @@ function App() {
           <Icon name="auto_awesome" className="animate-twinkle absolute bottom-[21%] left-[6%] z-10 text-[34px] text-knit-primary/20 [animation-delay:1s]" />
 
           <motion.div
-            className="relative z-20 w-full max-w-[820px]"
+            className="absolute left-[-18px] top-[70px] z-10 hidden size-[78px] overflow-hidden rounded-full border-[5px] border-white bg-white shadow-[0_14px_35px_-18px_rgba(105,90,100,.85)] max-sm:block"
+            animate={{ y: [0, -8, 0], rotate: [-5, 3, -5] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <img className="size-full object-cover" src={images.frogHatCharm} alt="Frog hat crochet charm" />
+          </motion.div>
+          <motion.div
+            className="absolute right-[-14px] top-[186px] z-10 hidden size-[76px] overflow-hidden rounded-full border-[5px] border-white bg-white shadow-[0_14px_35px_-18px_rgba(105,90,100,.85)] max-sm:block"
+            animate={{ y: [0, 9, 0], rotate: [5, -3, 5] }}
+            transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <img className="size-full object-cover" src={images.cherryPair} alt="Cherry crochet charm" />
+          </motion.div>
+          <motion.div
+            className="absolute bottom-[238px] left-[34px] z-10 hidden size-[58px] overflow-hidden rounded-full border-4 border-white bg-white shadow-[0_14px_35px_-18px_rgba(105,90,100,.85)] max-sm:block"
+            animate={{ y: [0, -7, 0], rotate: [-8, 5, -8] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <img className="size-full object-cover" src={images.twinkleTwins} alt="Star crochet keychains" />
+          </motion.div>
+
+          <motion.div
+            className="relative z-20 w-full max-w-[820px] max-sm:mx-auto max-sm:mt-12 max-sm:max-w-[320px]"
             initial="hidden"
             animate="visible"
             variants={fadeUp}
             transition={{ duration: 0.65, ease: 'easeOut' }}
           >
             <motion.span
-              className="animate-twinkle mb-6 inline-flex items-center gap-2 rounded-full bg-knit-lavender px-4 py-2 text-xs font-bold uppercase tracking-[.05em] text-knit-secondary"
+              className="animate-twinkle mb-6 inline-flex items-center gap-2 rounded-full bg-knit-lavender px-4 py-2 text-xs font-bold uppercase tracking-[.05em] text-knit-secondary max-sm:hidden"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15, type: 'spring', stiffness: 260, damping: 18 }}
@@ -244,28 +266,28 @@ function App() {
               <Icon name="auto_awesome" />
               New fall collection
             </motion.span>
-            <h1 className="mx-auto max-w-[760px] font-display text-[40px] font-bold leading-[1.12] text-knit-primary sm:text-[clamp(46px,8vw,86px)]">
+            <h1 className="mx-auto max-w-[760px] font-display text-[40px] font-bold leading-[1.12] text-knit-primary max-sm:text-[36px] max-sm:leading-[1.08] sm:text-[clamp(46px,8vw,86px)]">
               handmade crochet made with love
             </h1>
-            <p className="mx-auto mt-6 max-w-[610px] text-base font-medium text-knit-muted md:text-lg">
+            <p className="mx-auto mt-6 max-w-[610px] text-base font-medium text-knit-muted max-sm:mt-4 max-sm:max-w-[270px] max-sm:text-xs md:text-lg">
               Cute little handmade pieces for your everyday happiness, crafted stitch by stitch with the softest premium yarns.
             </p>
-            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
-              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-7 py-3.5 font-display font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#custom">
-                Shop Now <Icon name="favorite" />
+            <div className="mt-9 flex flex-col justify-center gap-4 max-sm:mx-auto max-sm:mt-6 max-sm:max-w-[250px] max-sm:gap-3 sm:flex-row sm:flex-wrap">
+              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-7 py-3.5 font-display font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01] max-sm:min-h-10 max-sm:px-6 max-sm:py-2.5 max-sm:text-xs" href="#shop">
+                Lihat Katalog <Icon name="favorite" />
               </a>
-              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-knit-outline/80 bg-knit-container-strong/85 px-7 py-3.5 font-display font-semibold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#gallery">
-                See Collections <Icon name="grid_view" />
+              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-knit-outline/80 bg-knit-container-strong/85 px-7 py-3.5 font-display font-semibold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:scale-[1.01] max-sm:min-h-10 max-sm:px-6 max-sm:py-2.5 max-sm:text-xs" href="#custom">
+                Custom Order <Icon name="grid_view" />
               </a>
             </div>
           </motion.div>
         </section>
 
-        <section className="px-5 py-14 md:px-16 md:py-20" aria-label="Knitby benefits">
-          <div className="mx-auto grid max-w-[1200px] gap-7 md:grid-cols-3">
+        <section className="px-5 py-14 max-sm:px-4 max-sm:py-8 md:px-16 md:py-20" aria-label="Knitby benefits">
+          <div className="mx-auto grid max-w-[1200px] gap-7 max-sm:max-w-[360px] max-sm:gap-3 md:grid-cols-3">
             {features.map((feature, index) => (
               <motion.article
-                className="flex min-h-48 flex-col items-center gap-3.5 rounded-[28px] border border-white/70 bg-[#fffbf2]/70 p-8 text-center shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl transition hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(105,90,100,.95)]"
+                className="flex min-h-48 flex-col items-center gap-3.5 rounded-[28px] border border-white/70 bg-[#fffbf2]/70 p-8 text-center shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl transition hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(105,90,100,.95)] max-sm:min-h-0 max-sm:flex-row max-sm:items-center max-sm:gap-4 max-sm:rounded-[22px] max-sm:p-4 max-sm:text-left"
                 key={feature.title}
                 variants={popIn}
                 initial="hidden"
@@ -274,19 +296,21 @@ function App() {
                 transition={{ delay: index * 0.08, type: 'spring', stiffness: 180, damping: 18 }}
                 whileHover={{ y: -8, rotate: index === 1 ? -1 : 1 }}
               >
-                <div className="grid size-16 place-items-center rounded-full bg-knit-pink text-knit-primary">
-                  <Icon name={feature.icon} filled className="text-[32px]" />
+                <div className="grid size-16 shrink-0 place-items-center rounded-full bg-knit-pink text-knit-primary max-sm:size-12">
+                  <Icon name={feature.icon} filled className="text-[32px] max-sm:text-[24px]" />
                 </div>
-                <h2 className="m-0 font-display text-[22px] text-knit-primary">{feature.title}</h2>
-                <p className="m-0 text-knit-muted">{feature.copy}</p>
+                <div>
+                  <h2 className="m-0 font-display text-[22px] text-knit-primary max-sm:text-base">{feature.title}</h2>
+                  <p className="m-0 text-knit-muted max-sm:text-xs">{feature.copy}</p>
+                </div>
               </motion.article>
             ))}
           </div>
         </section>
 
-        <section className="bg-gradient-to-b from-knit-surface to-[#fff7fb] px-5 py-14 md:px-16 md:py-20" id="shop">
+        <section className="bg-gradient-to-b from-knit-surface to-[#fff7fb] px-5 py-14 max-sm:px-4 max-sm:py-10 md:px-16 md:py-20" id="shop">
           <motion.div
-            className="mx-auto mb-10 flex max-w-[1200px] flex-col items-start justify-between gap-6 md:flex-row md:items-end"
+            className="mx-auto mb-10 flex max-w-[1200px] flex-col items-start justify-between gap-6 max-sm:mb-5 max-sm:flex-row max-sm:items-center md:flex-row md:items-end"
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -294,15 +318,21 @@ function App() {
             transition={{ duration: 0.55, ease: 'easeOut' }}
           >
             <div>
-              <h2 className="m-0 font-display text-[clamp(30px,5vw,54px)] leading-tight text-knit-primary">pick your little companion</h2>
-              <p className="mt-2.5 text-lg text-knit-muted">discover our most-loved crochet creations</p>
+              <h2 className="m-0 font-display text-[clamp(30px,5vw,54px)] leading-tight text-knit-primary max-sm:text-[24px]">
+                <span className="max-sm:hidden">pick your little companion</span>
+                <span className="hidden max-sm:inline">Cute Arrivals</span>
+              </h2>
+              <p className="mt-2.5 text-lg text-knit-muted max-sm:hidden">discover our most-loved crochet creations</p>
             </div>
+            <a className="hidden text-xs font-bold text-knit-muted underline underline-offset-4 transition hover:text-knit-primary max-sm:inline-flex" href="#custom">
+              Custom
+            </a>
           </motion.div>
 
-          <div className="mx-auto grid grid-cols-2 max-w-[1200px] gap-7 sm:grid-cols-2 lg:grid-cols-4" id="gallery">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-7 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4" id="gallery">
             {products.map((product, index) => (
               <motion.article
-                className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)]"
+                className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)] max-sm:rounded-[18px]"
                 key={product.name}
                 variants={popIn}
                 initial="hidden"
@@ -314,10 +344,10 @@ function App() {
                 <div className="relative aspect-square overflow-hidden">
                   <img className="size-full object-cover transition duration-700 group-hover:scale-110" src={product.image} alt={product.name} loading="lazy" decoding="async" />
                 </div>
-                <div className="flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-start">
+                <div className="flex flex-col justify-between gap-2 p-5 max-sm:p-3 sm:flex-row sm:items-start">
                   <div>
-                    <h3 className="m-0 font-display text-xl text-knit-primary">{product.name}</h3>
-                    <p className="m-0 text-knit-muted">{product.type}</p>
+                    <h3 className="m-0 font-display text-xl text-knit-primary max-sm:text-[13px] max-sm:leading-snug">{product.name}</h3>
+                    <p className="m-0 text-knit-muted max-sm:text-[11px] max-sm:leading-snug">{product.type}</p>
                   </div>
                 </div>
               </motion.article>
