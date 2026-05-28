@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import heroChicken from './assets/hero-chicken.png'
 import heroEarth from './assets/hero-earth.png'
 import heroLion from './assets/hero-lion.png'
@@ -87,6 +89,16 @@ const navLinks = [
 
 const whatsappUrl = 'https://wa.me/6283877701318'
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0 },
+}
+
+const popIn = {
+  hidden: { opacity: 0, scale: 0.92, y: 24 },
+  visible: { opacity: 1, scale: 1, y: 0 },
+}
+
 function Icon({ name, filled = false, className = '' }: { name: string; filled?: boolean; className?: string }) {
   return (
     <span className={`material-symbols-outlined ${filled ? 'material-symbols-filled' : ''} ${className}`} aria-hidden="true">
@@ -104,39 +116,88 @@ function WhatsAppIcon({ className = '' }: { className?: string }) {
 }
 
 function App() {
+  const [activeSection, setActiveSection] = useState('top')
+
+  useEffect(() => {
+    let ticking = false
+
+    const updateActiveSection = () => {
+      const scrollPoint = window.scrollY + 140
+      const current = navLinks.reduce((active, link) => {
+        const section = document.getElementById(link.href.slice(1))
+
+        if (section && section.offsetTop <= scrollPoint) {
+          return link.href.slice(1)
+        }
+
+        return active
+      }, 'top')
+
+      setActiveSection(current)
+      ticking = false
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActiveSection)
+        ticking = true
+      }
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-knit-surface text-knit-text">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-knit-surface/75 shadow-[0_10px_30px_-20px_rgba(105,90,100,0.35)] backdrop-blur-xl">
+      <motion.header
+        className="fixed inset-x-0 top-0 z-50 border-b border-white/25 bg-knit-primary/82 shadow-[0_10px_30px_-20px_rgba(105,90,100,0.55)] backdrop-blur-xl"
+        initial={{ opacity: 0, y: -18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: 'easeOut' }}
+      >
         <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 py-4 md:px-16" aria-label="Primary navigation">
-          <a className="font-display text-[22px] font-semibold text-knit-primary no-underline md:text-[26px]" href="#top">
+          <a className="font-display text-[22px] font-semibold text-white no-underline md:text-[26px]" href="#top" onClick={() => setActiveSection('top')}>
             Knitby
           </a>
 
           <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <a
-                className={`text-sm font-bold text-knit-muted no-underline transition hover:text-knit-primary ${
-                  link.label === 'Home' ? 'border-b-2 border-knit-primary pb-1 text-knit-primary' : ''
+                className={`relative pb-1 text-sm font-bold no-underline transition ${
+                  activeSection === link.href.slice(1)
+                    ? 'text-white hover:text-white'
+                    : 'text-white/70 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-white after:transition hover:text-white hover:after:scale-x-100'
                 }`}
                 href={link.href}
                 key={link.label}
+                onClick={() => setActiveSection(link.href.slice(1))}
               >
                 {link.label}
+                {activeSection === link.href.slice(1) && (
+                  <motion.span
+                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white"
+                    layoutId="active-nav-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
               </a>
             ))}
           </div>
 
           <div className="flex items-center gap-3">
-            <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-knit-pink px-4 font-bold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:bg-knit-pink/80" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat Knitby on WhatsApp">
+            <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 font-bold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:bg-knit-pink" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat Knitby on WhatsApp">
               <WhatsAppIcon className="size-5" />
               <span className="hidden text-sm sm:inline">WhatsApp</span>
             </a>
           </div>
         </nav>
-      </header>
+      </motion.header>
 
-      <main id="top">
-        <section className="relative grid min-h-[92svh] place-items-center overflow-hidden px-5 pb-20 pt-32 text-center md:px-16">
+      <main>
+        <section className="relative grid min-h-[92svh] place-items-center overflow-hidden px-5 pb-20 pt-32 text-center md:px-16" id="top">
           <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_18%,rgba(255,214,232,0.95),transparent_30%),radial-gradient(circle_at_82%_76%,rgba(252,231,243,0.72),transparent_34%),linear-gradient(180deg,#fff1f7_0%,#fff6fa_55%,#fff4f8_100%)]" />
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-knit-surface" />
 
@@ -157,11 +218,22 @@ function App() {
           <Icon name="favorite" className="animate-twinkle absolute right-[8%] top-[20%] z-10 text-[62px] text-knit-primary/15 [animation-delay:.6s]" />
           <Icon name="auto_awesome" className="animate-twinkle absolute bottom-[21%] left-[6%] z-10 text-[34px] text-knit-primary/20 [animation-delay:1s]" />
 
-          <div className="relative z-20 w-full max-w-[820px]">
-            <span className="animate-twinkle mb-6 inline-flex items-center gap-2 rounded-full bg-knit-lavender px-4 py-2 text-xs font-bold uppercase tracking-[.05em] text-knit-secondary">
+          <motion.div
+            className="relative z-20 w-full max-w-[820px]"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ duration: 0.65, ease: 'easeOut' }}
+          >
+            <motion.span
+              className="animate-twinkle mb-6 inline-flex items-center gap-2 rounded-full bg-knit-lavender px-4 py-2 text-xs font-bold uppercase tracking-[.05em] text-knit-secondary"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.15, type: 'spring', stiffness: 260, damping: 18 }}
+            >
               <Icon name="auto_awesome" />
               New fall collection
-            </span>
+            </motion.span>
             <h1 className="mx-auto max-w-[760px] font-display text-[40px] font-bold leading-[1.12] text-knit-primary sm:text-[clamp(46px,8vw,86px)]">
               handmade crochet made with love
             </h1>
@@ -169,82 +241,109 @@ function App() {
               Cute little handmade pieces for your everyday happiness, crafted stitch by stitch with the softest premium yarns.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
-              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-7 py-3.5 font-display font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#shop">
+              <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-7 py-3.5 font-display font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#custom">
                 Shop Now <Icon name="favorite" />
               </a>
               <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-knit-outline/80 bg-knit-container-strong/85 px-7 py-3.5 font-display font-semibold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#gallery">
                 See Collections <Icon name="grid_view" />
               </a>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section className="px-5 py-14 md:px-16 md:py-20" aria-label="Knitby benefits">
           <div className="mx-auto grid max-w-[1200px] gap-7 md:grid-cols-3">
-            {features.map((feature) => (
-              <article className="flex min-h-48 flex-col items-center gap-3.5 rounded-[28px] border border-white/70 bg-[#fffbf2]/70 p-8 text-center shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl transition hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(105,90,100,.95)]" key={feature.title}>
+            {features.map((feature, index) => (
+              <motion.article
+                className="flex min-h-48 flex-col items-center gap-3.5 rounded-[28px] border border-white/70 bg-[#fffbf2]/70 p-8 text-center shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl transition hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(105,90,100,.95)]"
+                key={feature.title}
+                variants={popIn}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ delay: index * 0.08, type: 'spring', stiffness: 180, damping: 18 }}
+                whileHover={{ y: -8, rotate: index === 1 ? -1 : 1 }}
+              >
                 <div className="grid size-16 place-items-center rounded-full bg-knit-pink text-knit-primary">
                   <Icon name={feature.icon} filled className="text-[32px]" />
                 </div>
                 <h2 className="m-0 font-display text-[22px] text-knit-primary">{feature.title}</h2>
                 <p className="m-0 text-knit-muted">{feature.copy}</p>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
 
         <section className="bg-gradient-to-b from-knit-surface to-[#fff7fb] px-5 py-14 md:px-16 md:py-20" id="shop">
-          <div className="mx-auto mb-10 flex max-w-[1200px] flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <motion.div
+            className="mx-auto mb-10 flex max-w-[1200px] flex-col items-start justify-between gap-6 md:flex-row md:items-end"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.45 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+          >
             <div>
               <h2 className="m-0 font-display text-[clamp(30px,5vw,54px)] leading-tight text-knit-primary">pick your little companion</h2>
               <p className="mt-2.5 text-lg text-knit-muted">discover our most-loved crochet creations</p>
             </div>
-            <div className="flex flex-wrap gap-2" aria-label="Product filters">
-              {['All Items', 'Keychains', 'Toys'].map((chip) => (
-                <button className={`rounded-full px-4 py-2.5 text-xs font-bold tracking-[.05em] transition ${chip === 'All Items' ? 'bg-knit-primary text-white' : 'bg-knit-container-strong text-knit-muted hover:bg-knit-primary hover:text-white'}`} type="button" key={chip}>
-                  {chip}
-                </button>
-              ))}
-            </div>
-          </div>
+          </motion.div>
 
-          <div className="mx-auto grid max-w-[1200px] gap-7 sm:grid-cols-2 lg:grid-cols-3" id="gallery">
-            {products.map((product) => (
-              <article className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:-translate-y-1.5 hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)]" key={product.name}>
+          <div className="mx-auto grid grid-cols-2 max-w-[1200px] gap-7 sm:grid-cols-2 lg:grid-cols-3" id="gallery">
+            {products.map((product, index) => (
+              <motion.article
+                className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)]"
+                key={product.name}
+                variants={popIn}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ delay: (index % 3) * 0.07, type: 'spring', stiffness: 150, damping: 18 }}
+                whileHover={{ y: -8, scale: 1.015 }}
+              >
                 <div className="relative aspect-square overflow-hidden">
                   <img className="size-full object-cover transition duration-700 group-hover:scale-110" src={product.image} alt={product.name} loading="lazy" decoding="async" />
-                  {product.tag && (
-                    <span className="absolute left-4 top-4 rounded-full bg-knit-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white">
-                      {product.tag}
-                    </span>
-                  )}
-                  <button className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/80 text-knit-primary opacity-0 backdrop-blur transition hover:scale-105 group-hover:opacity-100" type="button" aria-label={`Favorite ${product.name}`}>
-                    <Icon name="favorite" />
-                  </button>
                 </div>
                 <div className="flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-start">
                   <div>
                     <h3 className="m-0 font-display text-xl text-knit-primary">{product.name}</h3>
                     <p className="m-0 text-knit-muted">{product.type}</p>
                   </div>
-                  <strong className="font-display font-semibold text-knit-primary sm:whitespace-nowrap">{product.price}</strong>
                 </div>
                 <button className="mx-5 mb-5 inline-flex min-h-11 w-[calc(100%-40px)] items-center justify-center gap-2 rounded-full border border-knit-primary bg-transparent text-sm font-bold text-knit-primary transition hover:bg-knit-primary hover:text-white" type="button">
                   <Icon name="visibility" /> View Details
                 </button>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
 
         <section className="grid items-center gap-9 bg-knit-container px-5 py-[72px] md:grid-cols-2 md:px-16 md:py-24 lg:gap-[72px]" id="story">
-          <div className="relative w-full max-w-[590px] justify-self-center md:justify-self-end">
+          <motion.div
+            className="relative w-full max-w-[590px] justify-self-center md:justify-self-end"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          >
             <img className="block h-[min(520px,72vw)] w-full rounded-[32px] object-cover shadow-[0_30px_65px_-36px_rgba(105,90,100,.95)]" src={images.twinkleTwins} alt="Crochet star charms from the Knitby catalog" loading="lazy" decoding="async" />
-            <span className="absolute right-3 top-[42%] grid size-24 place-items-center rounded-full bg-[radial-gradient(circle,#f1e4ff_0%,rgba(233,213,255,.65)_100%)] text-center font-display text-xs text-knit-secondary shadow-[0_18px_48px_-24px_rgba(103,88,123,.8)] md:-right-9 md:size-28 md:text-sm">
+            <motion.span
+              className="absolute right-3 top-[42%] grid size-24 place-items-center rounded-full bg-[radial-gradient(circle,#f1e4ff_0%,rgba(233,213,255,.65)_100%)] text-center font-display text-xs text-knit-secondary shadow-[0_18px_48px_-24px_rgba(103,88,123,.8)] md:-right-9 md:size-28 md:text-sm"
+              animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            >
               Knitby studio
-            </span>
-          </div>
-          <div className="w-full max-w-[590px] justify-self-center md:justify-self-start">
+            </motion.span>
+          </motion.div>
+          <motion.div
+            className="w-full max-w-[590px] justify-self-center md:justify-self-start"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: 'easeOut' }}
+          >
             <span className="mb-3.5 inline-flex rounded-full text-xs font-bold uppercase tracking-[.05em] text-knit-muted">About our craft</span>
             <h2 className="m-0 font-display text-[clamp(30px,5vw,54px)] leading-tight text-knit-primary">small handmade things, big happiness</h2>
             <p className="mt-5 text-[17px] text-knit-muted">
@@ -262,7 +361,7 @@ function App() {
             <a className="inline-flex min-h-11 items-center justify-center rounded-full bg-knit-primary px-6 py-2.5 font-display font-semibold text-white no-underline shadow-[0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#custom">
               Read Our Full Story
             </a>
-          </div>
+          </motion.div>
         </section>
 
         <section className="bg-[#fff7fb] px-5 py-14 md:px-16 md:py-20">
@@ -273,8 +372,16 @@ function App() {
             </div>
           </div>
           <div className="mx-auto grid max-w-[1200px] gap-7 md:grid-cols-3">
-            {testimonials.map((testimonial) => (
-              <article className="rounded-3xl border border-white/70 bg-[#fffbf2]/70 p-7 shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl" key={testimonial.name}>
+            {testimonials.map((testimonial, index) => (
+              <motion.article
+                className="rounded-3xl border border-white/70 bg-[#fffbf2]/70 p-7 shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl"
+                key={testimonial.name}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ delay: index * 0.08, duration: 0.5, ease: 'easeOut' }}
+              >
                 <div className="text-knit-primary"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
                 <p className="min-h-24 text-knit-muted italic">"{testimonial.quote}"</p>
                 <div className="mt-6 flex items-center gap-3">
@@ -284,12 +391,20 @@ function App() {
                     <small className="text-knit-muted">{testimonial.role}</small>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
 
-        <section className="relative mx-auto my-[72px] w-[min(1200px,calc(100%-40px))] overflow-hidden rounded-[34px] bg-knit-pink px-6 py-14 text-center md:px-24 md:py-[72px]" id="custom">
+        <motion.section
+          className="relative mx-auto my-[72px] w-[min(1200px,calc(100%-40px))] overflow-hidden rounded-[34px] bg-knit-pink px-6 py-14 text-center md:px-24 md:py-[72px]"
+          id="custom"
+          variants={popIn}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ type: 'spring', stiffness: 140, damping: 18 }}
+        >
           <Icon name="favorite" className="absolute right-10 top-7 text-[72px] text-knit-primary/20" />
           <Icon name="auto_awesome" className="absolute bottom-10 left-10 text-[72px] text-knit-primary/20" />
           <h2 className="relative z-10 m-0 font-display text-[clamp(30px,5vw,54px)] leading-tight text-knit-primary">find your favorite little crochet today</h2>
@@ -299,7 +414,7 @@ function App() {
           <a className="relative z-10 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-knit-primary px-8 py-3.5 font-display font-semibold text-white no-underline shadow-[0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href={whatsappUrl} target="_blank" rel="noreferrer">
             <WhatsAppIcon className="size-5" /> Chat via WhatsApp
           </a>
-        </section>
+        </motion.section>
       </main>
 
       <footer className="grid items-center gap-8 rounded-t-[34px] bg-knit-container px-5 py-12 md:grid-cols-[minmax(220px,1fr)_2fr_auto] md:px-16">
