@@ -9,7 +9,10 @@ import cherryPair from './assets/catalog/cherry-pair.jpg'
 import chickenPal from './assets/catalog/chicken-pal.jpg'
 import cuteCharge from './assets/catalog/cute-charge.jpg'
 import earthCharm from './assets/catalog/earth-charm.jpg'
+import frogHatCharm from './assets/catalog/frog-hat-charm.jpg'
+import furryBunnyKeychain from './assets/catalog/furry-bunny-keychain.jpg'
 import lionPal from './assets/catalog/lion-pal.jpg'
+import loopyBearKeychain from './assets/catalog/loopy-bear-keychain.jpg'
 import sheepCharm from './assets/catalog/sheep-charm.jpg'
 import sunshineCharm from './assets/catalog/sunshine-charm.jpg'
 import twinkleTwins from './assets/catalog/twinkle-twins.jpg'
@@ -28,6 +31,9 @@ const images = {
   earthCharm,
   sunshineCharm,
   chickenPal,
+  frogHatCharm,
+  furryBunnyKeychain,
+  loopyBearKeychain,
 }
 
 const features = [
@@ -58,6 +64,9 @@ const products = [
   { name: 'Earth Crochet Charm', type: 'Special Edition', price: '$22.00', image: images.earthCharm },
   { name: 'Sunshine Charm', type: 'Happy Keychain', price: '$14.00', image: images.sunshineCharm },
   { name: 'Cute Chicken Pal', type: 'Mini Plush', price: '$14.00', image: images.chickenPal },
+  { name: 'Frog Hat Charm', type: 'Soft Keychain', price: '$16.00', image: images.frogHatCharm },
+  { name: 'Furry Bunny Keychain', type: 'Light Furry Charm', price: '$18.00', image: images.furryBunnyKeychain },
+  { name: 'Loopy Bear Keychain', type: 'Loop Keychain', price: '$18.00', image: images.loopyBearKeychain },
 ]
 
 const testimonials = [
@@ -123,6 +132,7 @@ function App() {
 
     const updateActiveSection = () => {
       const scrollPoint = window.scrollY + 140
+      const isNearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 120
       const current = navLinks.reduce((active, link) => {
         const section = document.getElementById(link.href.slice(1))
 
@@ -133,7 +143,7 @@ function App() {
         return active
       }, 'top')
 
-      setActiveSection(current)
+      setActiveSection(isNearBottom ? 'custom' : current)
       ticking = false
     }
 
@@ -153,13 +163,13 @@ function App() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-knit-surface text-knit-text">
       <motion.header
-        className="fixed inset-x-0 top-0 z-50 border-b border-white/25 bg-knit-primary/82 shadow-[0_10px_30px_-20px_rgba(105,90,100,0.55)] backdrop-blur-xl"
+        className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-knit-surface/75 shadow-[0_10px_30px_-20px_rgba(105,90,100,0.35)] backdrop-blur-xl"
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: 'easeOut' }}
       >
         <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 py-4 md:px-16" aria-label="Primary navigation">
-          <a className="font-display text-[22px] font-semibold text-white no-underline md:text-[26px]" href="#top" onClick={() => setActiveSection('top')}>
+          <a className="font-display text-[22px] font-semibold text-knit-primary no-underline md:text-[26px]" href="#top" onClick={() => setActiveSection('top')}>
             Knitby
           </a>
 
@@ -168,8 +178,8 @@ function App() {
               <a
                 className={`relative pb-1 text-sm font-bold no-underline transition ${
                   activeSection === link.href.slice(1)
-                    ? 'text-white hover:text-white'
-                    : 'text-white/70 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-white after:transition hover:text-white hover:after:scale-x-100'
+                    ? 'text-knit-primary hover:text-knit-primary'
+                    : 'text-knit-muted after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-knit-primary after:transition hover:text-knit-primary hover:after:scale-x-100'
                 }`}
                 href={link.href}
                 key={link.label}
@@ -178,7 +188,7 @@ function App() {
                 {link.label}
                 {activeSection === link.href.slice(1) && (
                   <motion.span
-                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white"
+                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-knit-primary"
                     layoutId="active-nav-underline"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   />
@@ -188,7 +198,7 @@ function App() {
           </div>
 
           <div className="flex items-center gap-3">
-            <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 font-bold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:bg-knit-pink" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat Knitby on WhatsApp">
+            <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-knit-pink px-4 font-bold text-knit-primary no-underline transition hover:-translate-y-0.5 hover:bg-knit-pink/80" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat Knitby on WhatsApp">
               <WhatsAppIcon className="size-5" />
               <span className="hidden text-sm sm:inline">WhatsApp</span>
             </a>
@@ -289,7 +299,7 @@ function App() {
             </div>
           </motion.div>
 
-          <div className="mx-auto grid grid-cols-2 max-w-[1200px] gap-7 sm:grid-cols-2 lg:grid-cols-3" id="gallery">
+          <div className="mx-auto grid grid-cols-2 max-w-[1200px] gap-7 sm:grid-cols-2 lg:grid-cols-4" id="gallery">
             {products.map((product, index) => (
               <motion.article
                 className="group overflow-hidden rounded-[26px] border border-knit-outline/60 bg-white shadow-[0_16px_45px_-30px_rgba(105,90,100,.75)] transition hover:border-knit-primary/25 hover:shadow-[0_30px_70px_-38px_rgba(105,90,100,.95)]"
@@ -310,9 +320,6 @@ function App() {
                     <p className="m-0 text-knit-muted">{product.type}</p>
                   </div>
                 </div>
-                <button className="mx-5 mb-5 inline-flex min-h-11 w-[calc(100%-40px)] items-center justify-center gap-2 rounded-full border border-knit-primary bg-transparent text-sm font-bold text-knit-primary transition hover:bg-knit-primary hover:text-white" type="button">
-                  <Icon name="visibility" /> View Details
-                </button>
               </motion.article>
             ))}
           </div>
@@ -356,11 +363,7 @@ function App() {
               {['K', 'N', 'B'].map((letter) => (
                 <span className="grid size-7 place-items-center rounded-full bg-knit-lavender text-xs font-extrabold text-knit-secondary" key={letter}>{letter}</span>
               ))}
-              <p className="m-0 ml-2 text-sm font-bold text-knit-muted">Join 5,000+ crochet lovers</p>
             </div>
-            <a className="inline-flex min-h-11 items-center justify-center rounded-full bg-knit-primary px-6 py-2.5 font-display font-semibold text-white no-underline shadow-[0_18px_45px_-18px_rgba(105,90,100,.75)] transition hover:-translate-y-0.5 hover:scale-[1.01]" href="#custom">
-              Read Our Full Story
-            </a>
           </motion.div>
         </section>
 
