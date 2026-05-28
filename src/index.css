@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0&family=Quicksand:wght@300..700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Comfortaa', system-ui, sans-serif;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+  --color-knit-surface: #fff4f8;
+  --color-knit-container: #fff0f6;
+  --color-knit-container-strong: #f1eee5;
+  --color-knit-primary: #695a64;
+  --color-knit-secondary: #67587b;
+  --color-knit-text: #1c1c17;
+  --color-knit-muted: #5d4e56;
+  --color-knit-outline: #cfc4c9;
+  --color-knit-pink: #fce7f3;
+  --color-knit-lavender: #e9d5ff;
+  --color-knit-peach: #fcead2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: #1c1c17;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(252, 231, 243, 0.45), transparent 28%),
+    radial-gradient(circle at 88% 24%, rgba(233, 213, 255, 0.36), transparent 24%),
+    #fff4f8;
+  font-family: 'Quicksand', system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  color: #695a64;
+  background: #fce7f3;
+}
+
+.material-symbols-outlined {
+  font-size: 20px;
+  line-height: 1;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 32;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 16s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -20px;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes spin-slow {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(40deg) scale(1.12);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(-40deg) scale(1.12);
+  }
+}
