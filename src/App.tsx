@@ -85,26 +85,6 @@ const products = catalogImages.map((image, index) => ({
 
 const catalogPageSize = 12
 
-const testimonials = [
-  {
-    quote:
-      'The bunny keychain is even cuter in person! So soft and the packaging was adorable. It literally made my whole day.',
-    name: 'Sophie M.',
-    role: 'verified buyer',
-  },
-  {
-    quote:
-      "I ordered a custom flower for my desk and it's perfect. The craftsmanship is incredible. Will definitely be buying more!",
-    name: 'Liam T.',
-    role: 'verified buyer',
-  },
-  {
-    quote:
-      "Best gifts ever! I got the lion for my niece and she won't go anywhere without it. So sturdy and high quality.",
-    name: 'Emma R.',
-    role: 'verified buyer',
-  },
-]
 
 const navLinks = [
   { label: 'Home', href: '#top' },
@@ -483,38 +463,6 @@ function App() {
               ))}
             </div>
           </motion.div>
-        </section>
-
-        <section className="bg-[#fff7fb] px-5 py-14 md:px-16 md:py-20">
-          <div className="mx-auto mb-8 max-w-[1200px] text-center">
-            <span className="mb-3.5 inline-flex rounded-full text-xs font-bold uppercase tracking-[.05em] text-knit-muted">what our friends say</span>
-            <div className="text-knit-primary" aria-label="Five star rating">
-              <Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" />
-            </div>
-          </div>
-          <div className="mx-auto grid max-w-[1200px] gap-7 md:grid-cols-3">
-            {testimonials.map((testimonial, index) => (
-              <motion.article
-                className="rounded-3xl border border-white/70 bg-[#fffbf2]/70 p-7 shadow-[0_18px_55px_-34px_rgba(105,90,100,.8)] backdrop-blur-xl"
-                key={testimonial.name}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.35 }}
-                transition={{ delay: index * 0.08, duration: 0.5, ease: 'easeOut' }}
-              >
-                <div className="text-knit-primary"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
-                <p className="min-h-24 text-knit-muted italic">"{testimonial.quote}"</p>
-                <div className="mt-6 flex items-center gap-3">
-                  <span className="grid size-11 place-items-center rounded-full bg-knit-pink font-extrabold text-knit-primary">{testimonial.name.charAt(0)}</span>
-                  <div>
-                    <h3 className="m-0 font-display text-sm text-knit-primary">{testimonial.name}</h3>
-                    <small className="text-knit-muted">{testimonial.role}</small>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
         </section>
 
         <motion.section
